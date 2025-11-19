@@ -1,0 +1,123 @@
+QUICK REFERENCE: JAY vs KAY DIFFERENCES
+========================================
+
+EXAMPLES COMPARISON:
+-------------------
+
+JAY Program:
+------------
+void main() {
+  int x;
+  bool flag;
+  x = 5;
+  flag = true;
+  if (x < 10)
+    x = x + 1;
+}
+
+Equivalent KAY Program:
+-----------------------
+main {
+  integer x;
+  bool flag;
+  x := 5;
+  flag := True;
+  if (x < 10)
+    x := x + 1;
+}
+
+SCANNER IMPLEMENTATION NOTES:
+-----------------------------
+
+1. isKeyword() function must include:
+   - main, if, else, while, integer, bool
+   - Must NOT include "void"
+
+2. Operator recognition must handle:
+   - := (two characters - assignment)
+   - <> (two characters - not equal alternative)
+   - All other operators from JAY
+
+3. Literal recognition must handle:
+   - True and False (uppercase) as boolean literals
+   - Integers (unchanged from JAY)
+
+4. Token types remain the same:
+   - Keyword, Identifier, Literal, Operator, Separator, Other
+
+PARSER IMPLEMENTATION NOTES:
+----------------------------
+
+1. Program production:
+   - Must match "main" keyword (not "void")
+   - No parentheses after main
+
+2. Type production:
+   - Must accept "integer" (not "int")
+   - Must accept "bool" (unchanged)
+
+3. Assignment production:
+   - Must match ":=" operator (not "=")
+
+4. Expression parsing:
+   - Unchanged from JAY
+   - Operator precedence remains the same
+
+COMMON MISTAKES TO AVOID:
+-------------------------
+
+1. Forgetting that := is a two-character operator
+2. Not recognizing True/False as literals (case-sensitive!)
+3. Allowing "void" as a keyword
+4. Using "int" instead of "integer"
+5. Not handling <> as an alternative to !=
+
+TESTING CHECKLIST:
+-----------------
+
+Scanner Tests:
+☐ Recognizes all 7 keywords correctly
+☐ Handles := operator
+☐ Recognizes True and False (uppercase)
+☐ Rejects true and false (lowercase) or treats as identifiers
+☐ Handles comments correctly
+☐ Handles all two-character operators
+☐ Correctly identifies separators
+☐ Returns "Other" for invalid tokens
+
+Parser Tests:
+☐ Accepts main { ... } structure
+☐ Rejects void main or void keyword
+☐ Handles := in assignments
+☐ Accepts integer and bool types
+☐ Handles nested blocks
+☐ Handles if-else statements
+☐ Handles while loops
+☐ Handles complex expressions with proper precedence
+☐ Provides clear error messages
+
+EXPECTED OUTPUT EXAMPLES:
+------------------------
+
+Input: "main { integer i; i := 7; }"
+
+Scanner Output:
+Token 1 - Type: Keyword - Value: main
+Token 2 - Type: Separator - Value: {
+Token 3 - Type: Keyword - Value: integer
+Token 4 - Type: Identifier - Value: i
+Token 5 - Type: Separator - Value: ;
+Token 6 - Type: Identifier - Value: i
+Token 7 - Type: Operator - Value: :=
+Token 8 - Type: Literal - Value: 7
+Token 9 - Type: Separator - Value: ;
+Token 10 - Type: Separator - Value: }
+
+Parser Output:
+Abstract syntax of the KAY Program: 
+  Declarations: 
+    Declarations = {<i, integer>}
+  Block: 
+    Assignment: 
+      Variable: i
+      Value: 7
