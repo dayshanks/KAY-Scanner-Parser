@@ -1,0 +1,12 @@
+// Test program 3: Finding minimum of two numbers
+main {
+  integer a;
+  integer b;
+  integer min;
+  a := 15;
+  b := 20;
+  if (a < b)
+    min := a;
+  else
+    min := b;
+}
