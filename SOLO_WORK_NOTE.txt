@@ -1,0 +1,18 @@
+SOLO WORK NOTE
+==============
+
+Student: Day Shanks
+Email: ds95522n@pace.edu
+Date: 11/14/2025
+
+This assignment was completed individually.
+
+I have completed all required components:
+- TokenStream.java (Scanner)
+- ConcreteSyntax.java (Parser)
+- ScannerDemo.java and ParserDemo.java
+- Test files and documentation
+
+All work is my own.
+
+Please contact me if you have any questions.
